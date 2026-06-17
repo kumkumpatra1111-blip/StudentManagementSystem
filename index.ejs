@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <style>
+        /* Modernized Canvas Configuration */
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            margin: 0; 
+            padding: 40px; 
+            background-color: #f8fafc; 
+            color: #1e293b;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        h1 { 
+            color: #1e3a8a; 
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 2rem;
+            border-bottom: 4px solid #3b82f6;
+            padding-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Form Layout Architecture */
+        .form-box { 
+            background: #ffffff; 
+            padding: 28px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 35px; 
+            max-width: 480px; 
+            border-top: 6px solid #10b981; /* Emerald Green indicating operational read-state */
+        }
+        
+        /* Specialized Visual State context for updates */
+        .edit-box { 
+            border-top: 6px solid #f59e0b; /* Amber Amber for attention-shift context */
+            background-color: #fffbeb; 
+        }
+
+        .form-box h3 {
+            margin-top: 0;
+            color: #334155;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .form-group { 
+            margin-bottom: 18px; 
+        }
+        
+        .form-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #475569;
+            font-size: 14px;
+        }
+        
+        .form-group input { 
+            width: 100%; 
+            padding: 11px 14px; 
+            box-sizing: border-box; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 6px; 
+            font-size: 14px;
+            background-color: #f8fafc;
+            color: #334155;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            outline: none;
+        }
+
+        /* Color Matrix Palette Configuration */
+        .btn-submit { 
+            background-color: #10b981; 
+            color: white; 
+            padding: 11px 22px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+            transition: background 0.15s ease;
+        }
+        
+        .btn-submit:hover { 
+            background-color: #059669; 
+        }
+
+        .btn-save {
+            background-color: #f59e0b; 
+            color: #1e293b;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+            transition: background 0.15s ease;
+        }
+
+        .btn-save:hover {
+            background-color: #d97706;
+            color: white;
+        }
+
+        .btn-cancel { 
+            background-color: #64748b; 
+            color: white; 
+            padding: 11px 22px; 
+            border: none; 
+            border-radius: 6px; 
+            text-decoration: none; 
+            margin-left: 10px; 
+            display: inline-block;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.15s ease;
+        }
+        
+        .btn-cancel:hover { 
+            background-color: #475569; 
+        }
+
+        /* Inline Actions */
+        .btn-action-edit { 
+            background-color: #0ea5e9; 
+            color: white; 
+            padding: 6px 14px; 
+            text-decoration: none; 
+            border-radius: 6px; 
+            font-size: 13px; 
+            font-weight: 600;
+            margin-right: 8px;
+            display: inline-block;
+            transition: background 0.15s ease;
+        }
+        
+        .btn-action-edit:hover { 
+            background-color: #0284c7; 
+        }
+
+        .btn-action-delete { 
+            background-color: #ef4444; 
+            padding: 6px 14px; 
+            color: white; 
+            border-radius: 6px; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.15s ease;
+        }
+        
+        .btn-action-delete:hover { 
+            background-color: #dc2626; 
+        }
+
+        /* Data Matrix / Grid layout */
+        table { 
+            width: 100%; 
+            border-collapse: separate; 
+            border-spacing: 0;
+            margin-top: 10px; 
+            background: #ffffff; 
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        th, td { 
+            padding: 16px 20px; 
+            text-align: left; 
+        }
+        
+        th { 
+            background-color: #1e3a8a; 
+            color: #ffffff; 
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.75px;
+        }
+        
+        td {
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            font-size: 15px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) { 
+            background-color: #f8fafc; 
+        }
+        
+        tr:hover {
+            background-color: #f1f5f9; 
+        }
+        
+        .inline-form { 
+            display: inline; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Management System</h1>
+
+        <% if (editStudent) { %>
+            <div class="form-box edit-box">
+                <h3>Update Student Record</h3>
+                <form action="/update-student/<%= editStudent._id %>" method="POST">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" value="<%= editStudent.name %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Roll No</label>
+                        <input type="text" name="roll" value="<%= editStudent.roll %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Course</label>
+                        <input type="text" name="course" value="<%= editStudent.course %>" required>
+                    </div>
+                    <button type="submit" class="btn-save">[ Save Changes ]</button>
+                    <a href="/" class="btn-cancel">Cancel</a>
+                </form>
+            </div>
+        <% } else { %>
+            <div class="form-box">
+                <h3>Add New Student</h3>
+                <form action="/add-student" method="POST">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" required placeholder="e.g., Kumkum Patra">
+                    </div>
+                    <div class="form-group">
+                        <label>Roll No</label>
+                        <input type="text" name="roll" required placeholder="e.g., 101">
+                    </div>
+                    <div class="form-group">
+                        <label>Course</label>
+                        <input type="text" name="course" required placeholder="e.g., Full-Stack Development">
+                    </div>
+                    <button type="submit" class="btn-submit">[ Add Student ]</button>
+                </form>
+            </div>
+        <% } %>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Course</th>
+                    <th style="width: 200px;">Action Grid</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (students.length > 0) { %>
+                    <% students.forEach(student => { %>
+                        <tr>
+                            <td><strong><%= student.name %></strong></td>
+                            <td><%= student.roll %></td>
+                            <td><%= student.course %></td>
+                            <td>
+                                <a href="/?editId=<%= student._id %>" class="btn-action-edit">Edit</a>
+                                <form action="/delete-student/<%= student._id %>" method="POST" class="inline-form">
+                                    <button type="submit" class="btn-action-delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #64748b; padding: 45px 20px; font-style: italic;">
+                            No active student indexes recorded in MongoDB Atlas. Use the interface module above to commit data entries.
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
